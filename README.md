@@ -88,7 +88,7 @@ AWS documents that the macOS installer places the plugin under `/usr/local/sessi
 
 ## Update model
 
-The repository includes an updater script and a scheduled GitHub Actions workflow.
+The repository includes an updater script and a GitHub Actions workflow scheduled weekly on Monday at 05:17 UTC.
 
 The updater:
 

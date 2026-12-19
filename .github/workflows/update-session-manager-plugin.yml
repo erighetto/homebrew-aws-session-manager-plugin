@@ -3,7 +3,7 @@ name: Update Session Manager Plugin cask
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 5 * * *"
+    - cron: "17 5 * * 1"
 
 permissions:
   contents: write
@@ -13,12 +13,12 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: "3.15"
 
       - name: Update cask
         run: python3 scripts/update_session_manager_plugin.py
@@ -29,7 +29,7 @@ jobs:
       - name: Validate generated cask
         run: |
           brew style Casks/session-manager-plugin.rb
-          brew audit --cask session-manager-plugin
+          brew audit --cask Casks/session-manager-plugin.rb
 
       - name: Show diff
         run: git diff -- Casks/session-manager-plugin.rb
