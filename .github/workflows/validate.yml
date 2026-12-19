@@ -12,10 +12,12 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Tap repo
-        run: brew tap erighetto/homebrew-aws-session-manager-plugin "$GITHUB_WORKSPACE"
+        run: |
+          brew tap erighetto/homebrew-aws-session-manager-plugin "$GITHUB_WORKSPACE"
+          cp Casks/session-manager-plugin.rb "$(brew --repository erighetto/aws-session-manager-plugin)/Casks/session-manager-plugin.rb"
 
       - name: Brew style
         run: brew style Casks/session-manager-plugin.rb
 
       - name: Brew audit
-        run: brew audit --cask Casks/session-manager-plugin.rb
+        run: brew audit --cask erighetto/aws-session-manager-plugin/session-manager-plugin

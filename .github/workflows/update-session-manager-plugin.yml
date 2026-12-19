@@ -24,12 +24,14 @@ jobs:
         run: python3 scripts/update_session_manager_plugin.py
 
       - name: Tap repo
-        run: brew tap erighetto/homebrew-aws-session-manager-plugin "$GITHUB_WORKSPACE"
+        run: |
+          brew tap erighetto/homebrew-aws-session-manager-plugin "$GITHUB_WORKSPACE"
+          cp Casks/session-manager-plugin.rb "$(brew --repository erighetto/aws-session-manager-plugin)/Casks/session-manager-plugin.rb"
 
       - name: Validate generated cask
         run: |
           brew style Casks/session-manager-plugin.rb
-          brew audit --cask Casks/session-manager-plugin.rb
+          brew audit --cask erighetto/aws-session-manager-plugin/session-manager-plugin
 
       - name: Show diff
         run: git diff -- Casks/session-manager-plugin.rb
