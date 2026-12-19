@@ -1,14 +1,14 @@
 cask "session-manager-plugin" do
-  version "1.2.835.0"
+  version "1.2.936.0"
 
   on_arm do
-    sha256 "1392dde1e7c91c4e66996e8a8374c9be2a1907847cf96259311cf9c53fdff900"
+    sha256 "ca52ba1d148973001ccf178c986ad0d38f0a49a6b0c81b8008c23e1856295908"
 
     url "https://s3.amazonaws.com/session-manager-downloads/plugin/#{version}/mac_arm64/session-manager-plugin.pkg",
         verified: "s3.amazonaws.com/session-manager-downloads/plugin/"
   end
   on_intel do
-    sha256 "2e437c5a9ca54a600e11c1c8994d7e7a776ee16ea7c0bb26d0923882aceda4c4"
+    sha256 "f3aef36b4aa121b7b147d9c50dc0fff5e200e73a2d0167485e8832951553cbe6"
 
     url "https://s3.amazonaws.com/session-manager-downloads/plugin/#{version}/mac/session-manager-plugin.pkg",
         verified: "s3.amazonaws.com/session-manager-downloads/plugin/"
