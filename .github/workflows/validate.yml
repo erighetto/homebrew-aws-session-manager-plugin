@@ -15,6 +15,7 @@ jobs:
         run: |
           brew tap erighetto/homebrew-aws-session-manager-plugin "$GITHUB_WORKSPACE"
           cp Casks/session-manager-plugin.rb "$(brew --repository erighetto/aws-session-manager-plugin)/Casks/session-manager-plugin.rb"
+          brew trust --cask erighetto/aws-session-manager-plugin/session-manager-plugin
 
       - name: Brew style
         run: brew style Casks/session-manager-plugin.rb
